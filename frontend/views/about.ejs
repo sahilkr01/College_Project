@@ -1,0 +1,48 @@
+<%- include("partials/public/head", { title, bodyClass }) %>
+<%- include("partials/public/nav") %>
+<%- include("partials/public/flash") %>
+
+<main>
+  <section class="page-header">
+    <div class="container" data-animate>
+      <p class="eyebrow">About BuildCraft</p>
+      <h1>A practical team with design-first execution.</h1>
+      <p>
+        We combine architectural thinking, construction discipline, and clear communication
+        to deliver spaces that look exceptional and perform for years.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      <article data-animate>
+        <h2>How we work</h2>
+        <p>
+          Every project starts with discovery and technical feasibility. Then we align design,
+          engineering, budgets, and construction sequencing before breaking ground.
+        </p>
+        <p>
+          You get clear timelines, documented milestones, and one accountable execution partner.
+        </p>
+      </article>
+      <article class="about-metrics" data-animate>
+        <div>
+          <h3><%= projectCount %>+</h3>
+          <p>Projects delivered</p>
+        </div>
+        <div>
+          <h3><%= serviceCount %></h3>
+          <p>Specialized service lines</p>
+        </div>
+        <div>
+          <h3>24h</h3>
+          <p>Average consultation response</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/public/footer") %>
+

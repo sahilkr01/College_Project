@@ -1,0 +1,25 @@
+<aside class="admin-sidebar">
+  <a class="admin-brand" href="/admin">
+    <span>BC</span>
+    <div>
+      <strong>BuildCraft</strong>
+      <small>Admin</small>
+    </div>
+  </a>
+
+  <nav class="admin-nav">
+    <a href="/admin" class="<%= activeSection === 'dashboard' ? 'active' : '' %>">
+      <i class="fa-solid fa-chart-column"></i> Dashboard
+    </a>
+    <a href="/admin/services" class="<%= activeSection === 'services' ? 'active' : '' %>">
+      <i class="fa-solid fa-screwdriver-wrench"></i> Services
+    </a>
+    <a href="/admin/projects" class="<%= activeSection === 'projects' ? 'active' : '' %>">
+      <i class="fa-solid fa-building"></i> Projects
+    </a>
+    <a href="/admin/inquiries" class="<%= activeSection === 'inquiries' ? 'active' : '' %>">
+      <i class="fa-solid fa-envelope-open-text"></i> Inquiries
+    </a>
+  </nav>
+</aside>
+

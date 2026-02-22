@@ -1,0 +1,68 @@
+<%- include("../partials/admin/head", { title, bodyClass }) %>
+
+<div class="admin-layout">
+  <%- include("../partials/admin/sidebar", { activeSection }) %>
+  <main class="admin-main">
+    <%- include("../partials/admin/topbar", { pageTitle: "Inquiries" }) %>
+    <%- include("../partials/admin/flash") %>
+
+    <section class="admin-card">
+      <h3>Client inquiries</h3>
+
+      <% if (inquiries.length === 0) { %>
+        <p>No inquiries yet.</p>
+      <% } else { %>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Service</th>
+                <th>Budget</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% inquiries.forEach((inquiry) => { %>
+                <tr>
+                  <td>
+                    <strong><%= inquiry.name %></strong>
+                    <small><%= inquiry.email %></small>
+                    <small><%= inquiry.phone || 'No phone' %></small>
+                  </td>
+                  <td><%= inquiry.service_type || 'Not specified' %></td>
+                  <td><%= inquiry.budget_range || 'Not specified' %></td>
+                  <td class="truncate"><%= inquiry.message %></td>
+                  <td>
+                    <span class="status status-<%= inquiry.status %>"><%= inquiry.status %></span>
+                  </td>
+                  <td>
+                    <div class="table-actions">
+                      <% if (inquiry.status === 'new') { %>
+                        <form action="/admin/inquiries/<%= inquiry.id %>/resolve?_method=PATCH" method="POST">
+                          <button type="submit" class="btn-link">Resolve</button>
+                        </form>
+                      <% } %>
+                      <form
+                        action="/admin/inquiries/<%= inquiry.id %>?_method=DELETE"
+                        method="POST"
+                        data-confirm="Delete this inquiry?"
+                      >
+                        <button type="submit" class="btn-link danger">Delete</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</div>
+
+<%- include("../partials/admin/footer") %>
+

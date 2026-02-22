@@ -1,0 +1,28 @@
+<%- include("../partials/admin/head", { title, bodyClass }) %>
+
+<main class="admin-login-wrap">
+  <section class="admin-login-card">
+    <p class="eyebrow">BuildCraft Admin</p>
+    <h1>Sign in</h1>
+    <p>Manage services, projects, and client inquiries.</p>
+
+    <%- include("../partials/admin/flash") %>
+
+    <form action="/admin/login" method="POST" class="admin-form">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" required />
+      </div>
+      <button type="submit" class="btn-primary">Login</button>
+    </form>
+
+    <small>Default admin: admin@buildcraft.local / Admin@123</small>
+  </section>
+</main>
+
+<%- include("../partials/admin/footer") %>
+

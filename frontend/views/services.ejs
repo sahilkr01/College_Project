@@ -1,0 +1,40 @@
+<%- include("partials/public/head", { title, bodyClass }) %>
+<%- include("partials/public/nav") %>
+<%- include("partials/public/flash") %>
+
+<main>
+  <section class="page-header">
+    <div class="container" data-animate>
+      <p class="eyebrow">What We Offer</p>
+      <h1>Construction services designed around your goals.</h1>
+      <p>
+        We manage home renovation, custom builds, remodeling, and interior/exterior
+        design with a practical process and high-quality outcomes.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container card-grid services-grid">
+      <% if (services.length === 0) { %>
+        <article class="empty-card">No services available yet.</article>
+      <% } %>
+      <% services.forEach((service) => { %>
+        <article class="service-card service-card-full" data-animate>
+          <img src="<%= service.image_url %>" alt="<%= service.title %>" />
+          <div class="service-card-body">
+            <div class="service-icon">
+              <i class="<%= service.icon %>"></i>
+            </div>
+            <h3><%= service.title %></h3>
+            <p><%= service.short_description %></p>
+            <a href="/services/<%= service.slug %>">Read details</a>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/public/footer") %>
+

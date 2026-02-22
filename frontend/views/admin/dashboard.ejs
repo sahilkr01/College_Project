@@ -1,0 +1,40 @@
+<%- include("../partials/admin/head", { title, bodyClass }) %>
+
+<div class="admin-layout">
+  <%- include("../partials/admin/sidebar", { activeSection }) %>
+  <main class="admin-main">
+    <%- include("../partials/admin/topbar", { pageTitle: "Dashboard" }) %>
+    <%- include("../partials/admin/flash") %>
+
+    <section class="metric-grid">
+      <article class="metric-card">
+        <p>Total Services</p>
+        <h2><%= metrics.services %></h2>
+      </article>
+      <article class="metric-card">
+        <p>Total Projects</p>
+        <h2><%= metrics.projects %></h2>
+      </article>
+      <article class="metric-card">
+        <p>New Inquiries</p>
+        <h2><%= metrics.newInquiries %></h2>
+      </article>
+      <article class="metric-card">
+        <p>All Inquiries</p>
+        <h2><%= metrics.totalInquiries %></h2>
+      </article>
+    </section>
+
+    <section class="admin-card">
+      <h3>Quick actions</h3>
+      <div class="quick-actions">
+        <a href="/admin/services/new" class="btn-primary">Add Service</a>
+        <a href="/admin/projects/new" class="btn-secondary">Add Project</a>
+        <a href="/admin/inquiries" class="btn-secondary">View Inquiries</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<%- include("../partials/admin/footer") %>
+

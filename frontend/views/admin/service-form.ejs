@@ -1,0 +1,61 @@
+<%- include("../partials/admin/head", { title, bodyClass }) %>
+
+<div class="admin-layout">
+  <%- include("../partials/admin/sidebar", { activeSection }) %>
+  <main class="admin-main">
+    <%- include("../partials/admin/topbar", { pageTitle: service ? "Edit Service" : "Add Service" }) %>
+    <%- include("../partials/admin/flash") %>
+
+    <section class="admin-card">
+      <form class="admin-form-grid" action="<%= formAction %>" method="<%= formMethod %>">
+        <div class="form-group">
+          <label for="title">Service Title</label>
+          <input id="title" name="title" value="<%= service?.title || '' %>" required />
+        </div>
+        <div class="form-group">
+          <label for="icon">Icon Class (Font Awesome)</label>
+          <input id="icon" name="icon" value="<%= service?.icon || 'fa-solid fa-house' %>" />
+        </div>
+        <div class="form-group">
+          <label for="display_order">Display Order</label>
+          <input
+            id="display_order"
+            type="number"
+            name="display_order"
+            value="<%= service?.display_order ?? 0 %>"
+          />
+        </div>
+        <div class="form-group checkbox-row">
+          <label>
+            <input type="checkbox" name="is_featured" <%= service?.is_featured ? 'checked' : '' %> />
+            Mark as featured
+          </label>
+        </div>
+        <div class="form-group full">
+          <label for="short_description">Short Description</label>
+          <input
+            id="short_description"
+            name="short_description"
+            value="<%= service?.short_description || '' %>"
+            required
+          />
+        </div>
+        <div class="form-group full">
+          <label for="description">Detailed Description</label>
+          <textarea id="description" name="description" rows="6" required><%= service?.description || '' %></textarea>
+        </div>
+        <div class="form-group full">
+          <label for="image_url">Image URL</label>
+          <input id="image_url" name="image_url" value="<%= service?.image_url || '' %>" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary"><%= service ? "Update" : "Create" %> Service</button>
+          <a href="/admin/services" class="btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<%- include("../partials/admin/footer") %>
+

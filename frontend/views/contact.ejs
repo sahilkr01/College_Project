@@ -1,0 +1,76 @@
+<%- include("partials/public/head", { title, bodyClass }) %>
+<%- include("partials/public/nav") %>
+<%- include("partials/public/flash") %>
+
+<main>
+  <section class="page-header">
+    <div class="container" data-animate>
+      <p class="eyebrow">Let’s Talk</p>
+      <h1>Request a free consultation for your construction project.</h1>
+      <p>
+        Share your requirements and preferred timeline. Our team will review your
+        request and contact you with the next steps.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <article class="contact-info" data-animate>
+        <h2>Project consultation</h2>
+        <p><strong>Email:</strong> hello@buildcraft.local</p>
+        <p><strong>Phone:</strong> +1 (555) 017-4900</p>
+        <p><strong>Office:</strong> Austin, Texas</p>
+        <p><strong>Hours:</strong> Monday - Saturday, 9:00 AM to 7:00 PM</p>
+      </article>
+
+      <form class="contact-form" action="/contact" method="POST" data-animate>
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" value="<%= formData.name || '' %>" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" name="email" value="<%= formData.email || '' %>" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" value="<%= formData.phone || '' %>" />
+        </div>
+        <div class="form-group">
+          <label for="service_type">Service Needed</label>
+          <select id="service_type" name="service_type">
+            <option value="">Select a service</option>
+            <% services.forEach((service) => { %>
+              <option
+                value="<%= service.title %>"
+                <%= formData.service_type === service.title ? 'selected' : '' %>
+              >
+                <%= service.title %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="budget_range">Budget Range</label>
+          <select id="budget_range" name="budget_range">
+            <option value="">Select budget range</option>
+            <% ['Under $25k', '$25k - $75k', '$75k - $150k', '$150k+'].forEach((budget) => { %>
+              <option value="<%= budget %>" <%= formData.budget_range === budget ? 'selected' : '' %>>
+                <%= budget %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Project Details</label>
+          <textarea id="message" name="message" rows="5" required><%= formData.message || '' %></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Inquiry</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/public/footer") %>
+

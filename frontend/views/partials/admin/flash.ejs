@@ -1,0 +1,13 @@
+<%# Success messages shown after successful admin actions (create/update/delete). %>
+<% if (success && success.length) { %>
+  <% success.forEach((message) => { %>
+    <div class="admin-flash admin-flash-success"><%= message %></div>
+  <% }) %>
+<% } %>
+
+<%# Error messages shown when validation or server actions fail. %>
+<% if (error && error.length) { %>
+  <% error.forEach((message) => { %>
+    <div class="admin-flash admin-flash-error"><%= message %></div>
+  <% }) %>
+<% } %>

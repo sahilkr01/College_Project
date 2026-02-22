@@ -1,0 +1,60 @@
+<%- include("../partials/admin/head", { title, bodyClass }) %>
+
+<div class="admin-layout">
+  <%- include("../partials/admin/sidebar", { activeSection }) %>
+  <main class="admin-main">
+    <%- include("../partials/admin/topbar", { pageTitle: project ? "Edit Project" : "Add Project" }) %>
+    <%- include("../partials/admin/flash") %>
+
+    <section class="admin-card">
+      <form class="admin-form-grid" action="<%= formAction %>" method="<%= formMethod %>">
+        <div class="form-group">
+          <label for="title">Project Title</label>
+          <input id="title" name="title" value="<%= project?.title || '' %>" required />
+        </div>
+        <div class="form-group">
+          <label for="location">Location</label>
+          <input id="location" name="location" value="<%= project?.location || '' %>" />
+        </div>
+        <div class="form-group">
+          <label for="category">Category</label>
+          <input id="category" name="category" value="<%= project?.category || '' %>" />
+        </div>
+        <div class="form-group">
+          <label for="year_completed">Year Completed</label>
+          <input
+            id="year_completed"
+            type="number"
+            name="year_completed"
+            value="<%= project?.year_completed || new Date().getFullYear() %>"
+          />
+        </div>
+        <div class="form-group checkbox-row">
+          <label>
+            <input type="checkbox" name="is_featured" <%= project?.is_featured ? 'checked' : '' %> />
+            Mark as featured
+          </label>
+        </div>
+        <div class="form-group full">
+          <label for="summary">Summary</label>
+          <input id="summary" name="summary" value="<%= project?.summary || '' %>" required />
+        </div>
+        <div class="form-group full">
+          <label for="description">Detailed Description</label>
+          <textarea id="description" name="description" rows="6" required><%= project?.description || '' %></textarea>
+        </div>
+        <div class="form-group full">
+          <label for="image_url">Image URL</label>
+          <input id="image_url" name="image_url" value="<%= project?.image_url || '' %>" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary"><%= project ? "Update" : "Create" %> Project</button>
+          <a href="/admin/projects" class="btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<%- include("../partials/admin/footer") %>
+

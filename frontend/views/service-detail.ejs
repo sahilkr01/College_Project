@@ -1,0 +1,28 @@
+<%- include("partials/public/head", { title, bodyClass }) %>
+<%- include("partials/public/nav") %>
+
+<main>
+  <section class="page-header page-header-tight">
+    <div class="container" data-animate>
+      <p class="eyebrow">Service Detail</p>
+      <h1><%= service.title %></h1>
+      <p><%= service.short_description %></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container detail-grid">
+      <article data-animate>
+        <img class="detail-image" src="<%= service.image_url %>" alt="<%= service.title %>" />
+      </article>
+      <article data-animate>
+        <h2>How we deliver this service</h2>
+        <p><%= service.description %></p>
+        <a href="/contact" class="btn btn-primary">Get a Consultation</a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/public/footer") %>
+

@@ -1,0 +1,28 @@
+<% const isActive = (path) => currentPath === path || (path !== "/" && currentPath.startsWith(path)); %>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="/" class="brand">
+      <span class="brand-mark">CB</span>
+      <span class="brand-text">
+        <strong>Comfortbuild </strong>
+        <small>Construction Company</small>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="site-nav" class="site-nav">
+      <a class="<%= isActive('/') ? 'active' : '' %>" href="/">Home</a>
+      <a class="<%= isActive('/services') ? 'active' : '' %>" href="/services">Services</a>
+      <a class="<%= isActive('/projects') ? 'active' : '' %>" href="/projects">Projects</a>
+      <a class="<%= isActive('/about') ? 'active' : '' %>" href="/about">About</a>
+      <a class="<%= isActive('/contact') ? 'active' : '' %>" href="/contact">Contact</a>
+      <a href="/admin/login" class="admin-link">Admin</a>
+    </nav>
+  </div>
+</header>
+

@@ -1,0 +1,16 @@
+<% if (success && success.length) { %>
+  <div class="container">
+    <% success.forEach((message) => { %>
+      <div class="flash-message flash-success"><%= message %></div>
+    <% }) %>
+  </div>
+<% } %>
+
+<% if (error && error.length) { %>
+  <div class="container">
+    <% error.forEach((message) => { %>
+      <div class="flash-message flash-error"><%= message %></div>
+    <% }) %>
+  </div>
+<% } %>
+

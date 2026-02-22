@@ -1,0 +1,59 @@
+<%- include("../partials/admin/head", { title, bodyClass }) %>
+
+<div class="admin-layout">
+  <%- include("../partials/admin/sidebar", { activeSection }) %>
+  <main class="admin-main">
+    <%- include("../partials/admin/topbar", { pageTitle: "Projects" }) %>
+    <%- include("../partials/admin/flash") %>
+
+    <section class="admin-card">
+      <div class="table-head">
+        <h3>All Projects</h3>
+        <a href="/admin/projects/new" class="btn-primary">New Project</a>
+      </div>
+
+      <% if (projects.length === 0) { %>
+        <p>No projects found.</p>
+      <% } else { %>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Year</th>
+                <th>Featured</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% projects.forEach((project) => { %>
+                <tr>
+                  <td><%= project.title %></td>
+                  <td><%= project.category %></td>
+                  <td><%= project.year_completed %></td>
+                  <td><%= project.is_featured ? "Yes" : "No" %></td>
+                  <td>
+                    <div class="table-actions">
+                      <a href="/admin/projects/<%= project.id %>/edit" class="btn-link">Edit</a>
+                      <form
+                        action="/admin/projects/<%= project.id %>?_method=DELETE"
+                        method="POST"
+                        data-confirm="Delete this project?"
+                      >
+                        <button type="submit" class="btn-link danger">Delete</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</div>
+
+<%- include("../partials/admin/footer") %>
+

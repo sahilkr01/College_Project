@@ -1,0 +1,104 @@
+<%- include("partials/public/head", { title, bodyClass }) %>
+<%- include("partials/public/nav") %>
+<%- include("partials/public/flash") %>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy" data-animate>
+        <p class="eyebrow">Trusted Construction Partner</p>
+        <h1>Creative spaces built for real family life.</h1>
+        <p>
+          Comfortbuild delivers complete home building, renovation, remodeling,
+          interior, and exterior design services with transparent execution from concept
+          to final handover.
+        </p>
+        <div class="hero-actions">
+          <a href="/contact" class="btn btn-primary">Request Free Consultation</a>
+          <a href="/projects" class="btn btn-secondary">View Projects</a>
+        </div>
+        <ul class="hero-points">
+          <li>Licensed professionals and verified teams</li>
+          <li>Weekly progress tracking and milestone reporting</li>
+          <li>Design-led decisions with build-ready execution</li>
+        </ul>
+      </div>
+      <div class="hero-visual" data-animate>
+        <article class="hero-card">
+          <img
+            src="https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1200&q=80"
+            alt="Modern home architecture"
+          />
+        </article>
+        <article class="hero-card offset">
+          <img
+            src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80"
+            alt="Interior renovation"
+          />
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-animate>
+        <p class="eyebrow">Core Services</p>
+        <h2>Everything your home project needs, under one roof.</h2>
+      </div>
+      <div class="card-grid services-grid">
+        <% if (featuredServices.length === 0) { %>
+          <article class="empty-card">No featured services yet. Add them from the admin panel.</article>
+        <% } %>
+        <% featuredServices.forEach((service) => { %>
+          <article class="service-card" data-animate>
+            <div class="service-icon">
+              <i class="<%= service.icon %>"></i>
+            </div>
+            <h3><%= service.title %></h3>
+            <p><%= service.short_description %></p>
+            <a href="/services/<%= service.slug %>">Explore service</a>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head" data-animate>
+        <p class="eyebrow">Recent Work</p>
+        <h2>Selected projects delivered by our team.</h2>
+      </div>
+      <div class="card-grid project-grid">
+        <% if (featuredProjects.length === 0) { %>
+          <article class="empty-card">No featured projects yet. Add them from the admin panel.</article>
+        <% } %>
+        <% featuredProjects.forEach((project) => { %>
+          <article class="project-card" data-animate>
+            <img src="<%= project.image_url %>" alt="<%= project.title %>" />
+            <div class="project-content">
+              <p class="chip"><%= project.category %> • <%= project.year_completed %></p>
+              <h3><%= project.title %></h3>
+              <p><%= project.summary %></p>
+              <span><i class="fa-solid fa-location-dot"></i> <%= project.location %></span>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cta-banner" data-animate>
+      <div>
+        <p class="eyebrow">Let’s Build Together</p>
+        <h2>Planning a renovation or new home construction project?</h2>
+      </div>
+      <a href="/contact" class="btn btn-primary">Get My Estimate</a>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/public/footer") %>
+

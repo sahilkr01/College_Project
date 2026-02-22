@@ -1,0 +1,38 @@
+<%- include("partials/public/head", { title, bodyClass }) %>
+<%- include("partials/public/nav") %>
+<%- include("partials/public/flash") %>
+
+<main>
+  <section class="page-header">
+    <div class="container" data-animate>
+      <p class="eyebrow">Portfolio</p>
+      <h1>Homes and spaces transformed by BuildCraft Studio.</h1>
+      <p>
+        Explore selected work delivered across renovation, custom homes,
+        remodeling, and exterior upgrades.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container card-grid project-grid">
+      <% if (projects.length === 0) { %>
+        <article class="empty-card">No projects available yet.</article>
+      <% } %>
+      <% projects.forEach((project) => { %>
+        <article class="project-card" data-animate>
+          <img src="<%= project.image_url %>" alt="<%= project.title %>" />
+          <div class="project-content">
+            <p class="chip"><%= project.category %> • <%= project.year_completed %></p>
+            <h3><%= project.title %></h3>
+            <p><%= project.summary %></p>
+            <span><i class="fa-solid fa-location-dot"></i> <%= project.location %></span>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/public/footer") %>
+
